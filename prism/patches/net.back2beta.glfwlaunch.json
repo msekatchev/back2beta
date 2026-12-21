@@ -1,0 +1,35 @@
+{
+    "formatVersion": 1,
+    "uid": "net.back2beta.glfwlaunch",
+    "name": "Back2Beta GLFW launcher",
+    "version": "1.1",
+    "requires": [
+        {
+            "uid": "net.minecraft",
+            "equals": "b1.7.3"
+        },
+        {
+            "uid": "org.lwjgl"
+        }
+    ],
+    "mainClass": "B2BGLFWLaunch",
+    "+traits": [
+        "noapplet",
+        "FirstThreadOnMacOS"
+    ],
+    "+jvmArgs": [
+        "-Djava.awt.headless=true"
+    ],
+    "compatibleJavaMajors": [
+        21,
+        25,
+        17
+    ],
+    "compatibleJavaName": "java-runtime-delta",
+    "libraries": [
+        {
+            "name": "net.back2beta:b2b-glfw-launch:1.1",
+            "MMC-hint": "local"
+        }
+    ]
+}

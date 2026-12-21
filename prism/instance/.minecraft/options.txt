@@ -1,0 +1,14 @@
+viewDistance:0
+fancyGraphics:true
+ao:true
+clouds:2
+particles:0
+guiScale:0
+fullScreen:false
+maxFps:120
+enableVsync:false
+rawMouseInput:false
+disableJInput:false
+texturePack:Default
+langFile:en_US
+key_key.fullscreen:87

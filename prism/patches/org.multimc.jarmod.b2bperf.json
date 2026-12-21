@@ -1,0 +1,13 @@
+{
+    "formatVersion": 1,
+    "jarMods": [
+        {
+            "MMC-displayname": "B2B-Perf",
+            "MMC-filename": "b2b-perf.jar",
+            "MMC-hint": "local",
+            "name": "org.multimc.jarmods:b2bperf:1"
+        }
+    ],
+    "name": "B2B-Perf (jar mod)",
+    "uid": "org.multimc.jarmod.b2bperf"
+}

@@ -1,0 +1,47 @@
+{
+    "components": [
+        {
+            "cachedName": "LWJGL 3 (legacy-lwjgl3 bridge)",
+            "cachedVersion": "3.3.3+legacylwjgl3.1.1",
+            "uid": "org.lwjgl",
+            "version": "3.3.3+legacylwjgl3.1.1"
+        },
+        {
+            "cachedName": "Minecraft",
+            "cachedRequires": [
+                {
+                    "suggests": "2.9.4-nightly-20150209",
+                    "uid": "org.lwjgl"
+                }
+            ],
+            "cachedVersion": "b1.7.3",
+            "important": true,
+            "uid": "net.minecraft",
+            "version": "b1.7.3"
+        },
+        {
+            "cachedName": "Back2Beta 1.7.9 (jar mod)",
+            "uid": "org.multimc.jarmod.ae5fcd86-b2c0-4969-b26a-219b7550cfa0"
+        },
+        {
+            "cachedName": "B2B-Perf (jar mod)",
+            "uid": "org.multimc.jarmod.b2bperf"
+        },
+        {
+            "cachedName": "Back2Beta GLFW launcher",
+            "cachedRequires": [
+                {
+                    "equals": "b1.7.3",
+                    "uid": "net.minecraft"
+                },
+                {
+                    "uid": "org.lwjgl"
+                }
+            ],
+            "cachedVersion": "1.1",
+            "uid": "net.back2beta.glfwlaunch",
+            "version": "1.1"
+        }
+    ],
+    "formatVersion": 1
+}
