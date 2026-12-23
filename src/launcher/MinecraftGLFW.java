@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import org.lwjgl.LWJGLException;
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.glfw.GLFW;
+import org.lwjgl.glfw.GLFWScrollCallback;
 import org.lwjgl.glfw.GLFWVidMode;
 import org.lwjgl.opengl.Display;
 import org.lwjgl.opengl.DisplayMode;
@@ -87,8 +88,33 @@ public class MinecraftGLFW extends Minecraft {
             rawSupported = GLFW.glfwRawMouseMotionSupported();
         } catch (Throwable ignored) {
         }
+        if (B2BGLFWLaunch.MAC && B2BGLFWLaunch.PLATFORM) fixShiftScroll();
         syncSize(); // HiDPI: framebuffer is larger than the window size we asked for
         if (startFullscreen && !fullscreenNow) j(); // -Db2b.fullscreen=true
+    }
+
+    /** Strong reference: GLFW only keeps the native pointer, so the callback must not be garbage collected. */
+    private GLFWScrollCallback shiftScroll;
+
+    /**
+     * macOS turns Shift + wheel into a horizontal scroll (y = 0), and legacy-lwjgl3 only reads y, so scrolling did
+     * nothing while sneaking. While Shift is held, pass the horizontal amount on as the vertical one.
+     */
+    private void fixShiftScroll() {
+        try {
+            final long win = Display.getWindow();
+            final GLFWScrollCallback[] prev = new GLFWScrollCallback[1];
+            shiftScroll = GLFWScrollCallback.create((w, x, y) -> {
+                if (y == 0 && x != 0 && (GLFW.glfwGetKey(w, GLFW.GLFW_KEY_LEFT_SHIFT) == GLFW.GLFW_PRESS
+                        || GLFW.glfwGetKey(w, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS)) {
+                    y = x;
+                }
+                if (prev[0] != null) prev[0].invoke(w, x, y);
+            });
+            prev[0] = GLFW.glfwSetScrollCallback(win, shiftScroll);
+        } catch (Throwable t) {
+            System.err.println("[B2B] shift-scroll fix not installed: " + t);
+        }
     }
 
     /**
