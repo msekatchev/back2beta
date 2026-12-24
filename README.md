@@ -21,3 +21,7 @@ On an M2 MacBook Air, capped at 120 FPS: 120 FPS steady with no frames over 50 m
 ```
 
 Then in Prism Launcher choose **Add Instance > Import > `out/Back2Beta-1.7.9-Turbo.zip`** and copy your worlds into it. See [DETAILS.md](DETAILS.md) for requirements, Linux notes, kill switches and troubleshooting. Tested on macOS. Linux is supported but untested.
+
+## License
+
+[MIT](LICENSE), for the code in this repository only. Back2Beta and Minecraft belong to their respective owners.
